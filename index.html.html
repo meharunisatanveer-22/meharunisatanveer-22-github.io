@@ -1,0 +1,737 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jordan Reyes — Brand & Identity Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  /* ============================================================
+     TOKENS — edit these to re-skin the whole site
+     ============================================================ */
+  :root{
+    --paper: #EEEDE7;
+    --paper-raised: #F7F6F1;
+    --ink: #15171C;
+    --ink-soft: #4B4E57;
+    --line: #C9C7BC;
+    --cobalt: #2A3AF0;
+    --lime: #CFFF3D;
+    --signal: #FF3B22;
+    --mono-caption: #8A8778;
+
+    --display: 'Archivo Black', 'Arial Black', sans-serif;
+    --body: 'Inter', -apple-system, sans-serif;
+    --mono: 'IBM Plex Mono', 'Courier New', monospace;
+
+    --max: 1180px;
+    --gutter: clamp(20px, 5vw, 64px);
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--body);
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  a{ color:inherit; text-decoration:none; }
+  ul{ list-style:none; }
+  img{ max-width:100%; display:block; }
+
+  .wrap{
+    max-width:var(--max);
+    margin:0 auto;
+    padding:0 var(--gutter);
+  }
+
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    color:var(--mono-caption);
+    display:flex;
+    align-items:center;
+    gap:10px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:6px; height:6px;
+    background:var(--cobalt);
+    display:inline-block;
+  }
+
+  /* ============================================================
+     FIXED REGISTRATION MARKS — signature element
+     ============================================================ */
+  .reg-mark{
+    position:fixed;
+    width:26px; height:26px;
+    pointer-events:none;
+    z-index:500;
+    opacity:.55;
+  }
+  .reg-mark::before, .reg-mark::after{
+    content:"";
+    position:absolute;
+    background:var(--ink);
+  }
+  .reg-mark::before{ width:100%; height:1px; top:50%; left:0; }
+  .reg-mark::after{ width:1px; height:100%; left:50%; top:0; }
+  .reg-mark span{
+    position:absolute;
+    width:8px; height:8px;
+    border:1px solid var(--ink);
+    border-radius:50%;
+    top:50%; left:50%;
+    transform:translate(-50%,-50%);
+  }
+  .reg-tl{ top:16px; left:16px; }
+  .reg-tr{ top:16px; right:16px; }
+  .reg-bl{ bottom:16px; left:16px; }
+  .reg-br{ bottom:16px; right:16px; }
+  @media (max-width:640px){ .reg-mark{ display:none; } }
+
+  /* ============================================================
+     NAV
+     ============================================================ */
+  header.site{
+    position:sticky; top:0; z-index:100;
+    background:rgba(238,237,231,.86);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  nav{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:20px var(--gutter);
+    max-width:var(--max); margin:0 auto;
+  }
+  .logo{
+    font-family:var(--display);
+    font-size:20px;
+    letter-spacing:-.02em;
+  }
+  .nav-links{ display:flex; gap:32px; }
+  .nav-links a{
+    font-family:var(--mono);
+    font-size:12px;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    position:relative;
+    padding-bottom:3px;
+  }
+  .nav-links a::after{
+    content:""; position:absolute; left:0; bottom:0;
+    width:0; height:1px; background:var(--cobalt);
+    transition:width .25s ease;
+  }
+  .nav-links a:hover::after{ width:100%; }
+
+  .status-pill{
+    display:flex; align-items:center; gap:8px;
+    font-family:var(--mono); font-size:11px;
+    letter-spacing:.06em; text-transform:uppercase;
+    border:1px solid var(--line);
+    padding:6px 12px;
+    border-radius:999px;
+  }
+  .status-pill .dot{
+    width:7px; height:7px; border-radius:50%;
+    background:var(--lime);
+    box-shadow:0 0 0 3px rgba(207,255,61,.25);
+  }
+  .nav-mobile-toggle{ display:none; }
+
+  @media (max-width:820px){
+    .nav-links{ display:none; }
+    .status-pill{ display:none; }
+  }
+
+  /* ============================================================
+     HERO
+     ============================================================ */
+  .hero{
+    padding:96px var(--gutter) 72px;
+    max-width:var(--max); margin:0 auto;
+  }
+  .hero-top{ margin-bottom:28px; }
+
+  .hero h1{
+    font-family:var(--display);
+    font-size:clamp(52px, 10vw, 132px);
+    line-height:.92;
+    letter-spacing:-.02em;
+    text-transform:uppercase;
+  }
+
+  .ruler{
+    position:relative;
+    height:22px;
+    margin:14px 0 34px;
+    border-top:1px solid var(--ink);
+  }
+  .ruler .tick{
+    position:absolute; top:0; width:1px; height:8px; background:var(--ink);
+  }
+  .ruler .tick.major{ height:14px; }
+  .ruler .tick-label{
+    position:absolute; top:14px;
+    font-family:var(--mono); font-size:10px; color:var(--mono-caption);
+    transform:translateX(-50%);
+  }
+
+  .hero-sub{
+    display:grid;
+    grid-template-columns:1.3fr .7fr;
+    gap:var(--gutter);
+    align-items:end;
+  }
+  .hero-tagline{
+    font-size:clamp(20px, 2.6vw, 28px);
+    font-weight:600;
+    max-width:22ch;
+    letter-spacing:-.01em;
+  }
+  .spec-block{
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--ink-soft);
+    display:flex; flex-direction:column; gap:6px;
+    border-left:2px solid var(--cobalt);
+    padding-left:16px;
+  }
+  .spec-block b{ color:var(--ink); font-weight:500; }
+
+  @media (max-width:820px){
+    .hero-sub{ grid-template-columns:1fr; }
+  }
+
+  /* swatch strip */
+  .swatch-strip{
+    display:flex;
+    margin-top:56px;
+    border:1px solid var(--line);
+  }
+  .swatch{
+    flex:1;
+    min-width:0;
+    height:96px;
+    position:relative;
+    cursor:pointer;
+    display:flex;
+    align-items:flex-end;
+    padding:10px;
+    transition:flex .3s ease;
+  }
+  .swatch:hover{ flex:1.6; }
+  .swatch:not(:last-child){ border-right:1px solid rgba(0,0,0,.08); }
+  .swatch-label{
+    font-family:var(--mono);
+    font-size:10px;
+    letter-spacing:.05em;
+    text-transform:uppercase;
+    display:flex; flex-direction:column; gap:2px;
+  }
+  .swatch-copy-hint{
+    font-size:9px; opacity:0; transition:opacity .2s ease;
+  }
+  .swatch:hover .swatch-copy-hint{ opacity:.7; }
+
+  .toast{
+    position:fixed; bottom:28px; left:50%;
+    transform:translate(-50%, 20px);
+    background:var(--ink); color:var(--paper);
+    font-family:var(--mono); font-size:12px;
+    padding:10px 18px; border-radius:4px;
+    opacity:0; pointer-events:none;
+    transition:all .25s ease;
+    z-index:1000;
+    letter-spacing:.04em;
+  }
+  .toast.show{ opacity:1; transform:translate(-50%, 0); }
+
+  /* ============================================================
+     SECTION HEADERS
+     ============================================================ */
+  section{ padding:96px var(--gutter); max-width:var(--max); margin:0 auto; }
+  .section-head{
+    display:flex; justify-content:space-between; align-items:flex-end;
+    margin-bottom:48px;
+    border-bottom:1px solid var(--line);
+    padding-bottom:24px;
+    gap:24px; flex-wrap:wrap;
+  }
+  .section-head h2{
+    font-family:var(--display);
+    font-size:clamp(30px, 4vw, 48px);
+    letter-spacing:-.01em;
+    text-transform:uppercase;
+  }
+  .section-head p{
+    max-width:34ch;
+    color:var(--ink-soft);
+    font-size:14px;
+  }
+
+  /* ============================================================
+     WORK
+     ============================================================ */
+  .work-grid{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:2px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .work-card{
+    background:var(--paper-raised);
+    padding:36px;
+    position:relative;
+    min-height:280px;
+    display:flex; flex-direction:column; justify-content:space-between;
+    opacity:0; transform:translateY(24px);
+    transition:opacity .6s ease, transform .6s ease;
+    overflow:hidden;
+  }
+  .work-card.visible{ opacity:1; transform:translateY(0); }
+  .work-card::before, .work-card::after,
+  .work-card .corner-r::before, .work-card .corner-r::after{
+    content:""; position:absolute; width:14px; height:14px;
+    border-color:var(--ink); opacity:0;
+    transition:opacity .3s ease;
+  }
+  .work-card::before{ top:12px; left:12px; border-top:1px solid; border-left:1px solid; }
+  .work-card::after{ bottom:12px; right:12px; border-bottom:1px solid; border-right:1px solid; }
+  .work-card:hover::before, .work-card:hover::after{ opacity:.5; }
+
+  .work-card .meta-row{
+    display:flex; justify-content:space-between;
+    font-family:var(--mono); font-size:11px;
+    color:var(--mono-caption); text-transform:uppercase; letter-spacing:.05em;
+  }
+  .work-card h3{
+    font-family:var(--display);
+    font-size:clamp(26px, 3vw, 36px);
+    text-transform:uppercase;
+    margin:20px 0 10px;
+    letter-spacing:-.01em;
+  }
+  .work-card p{
+    color:var(--ink-soft); font-size:14px; max-width:38ch; margin-bottom:20px;
+  }
+  .work-card .view-link{
+    font-family:var(--mono); font-size:12px;
+    text-transform:uppercase; letter-spacing:.06em;
+    display:inline-flex; align-items:center; gap:6px;
+    width:fit-content;
+    border-bottom:1px solid var(--ink);
+    padding-bottom:2px;
+  }
+  .work-card .view-link:hover{ color:var(--cobalt); border-color:var(--cobalt); }
+  .work-card .swatch-dot{
+    width:34px; height:34px; border-radius:50%;
+  }
+
+  @media (max-width:820px){
+    .work-grid{ grid-template-columns:1fr; }
+  }
+
+  /* ============================================================
+     PROCESS
+     ============================================================ */
+  .process-list{ display:flex; flex-direction:column; }
+  .process-item{
+    display:grid;
+    grid-template-columns:100px 1fr 1.3fr;
+    gap:32px;
+    padding:32px 0;
+    border-bottom:1px solid var(--line);
+    align-items:start;
+  }
+  .process-item:first-child{ border-top:1px solid var(--line); }
+  .process-num{
+    font-family:var(--mono);
+    font-size:13px;
+    color:var(--cobalt);
+  }
+  .process-item h3{
+    font-family:var(--display);
+    font-size:22px;
+    text-transform:uppercase;
+  }
+  .process-item p{ color:var(--ink-soft); font-size:15px; max-width:48ch; }
+
+  @media (max-width:700px){
+    .process-item{ grid-template-columns:1fr; gap:10px; }
+  }
+
+  /* ============================================================
+     ABOUT
+     ============================================================ */
+  .about-grid{
+    display:grid;
+    grid-template-columns:.8fr 1.2fr;
+    gap:64px;
+    align-items:start;
+  }
+  .about-mark{
+    aspect-ratio:1;
+    background:var(--ink);
+    color:var(--paper);
+    display:flex; align-items:center; justify-content:center;
+    font-family:var(--display);
+    font-size:clamp(48px, 8vw, 96px);
+    position:relative;
+  }
+  .about-mark::after{
+    content:"";
+    position:absolute; inset:14px;
+    border:1px solid rgba(238,237,231,.25);
+  }
+  .about-text p{
+    font-size:17px;
+    color:var(--ink-soft);
+    max-width:56ch;
+    margin-bottom:18px;
+  }
+  .about-text p b{ color:var(--ink); font-weight:600; }
+
+  .tool-tags{
+    display:flex; flex-wrap:wrap; gap:8px;
+    margin-top:28px;
+  }
+  .tool-tags span{
+    font-family:var(--mono); font-size:11px;
+    text-transform:uppercase; letter-spacing:.05em;
+    border:1px solid var(--line);
+    padding:6px 12px;
+  }
+
+  @media (max-width:820px){
+    .about-grid{ grid-template-columns:1fr; }
+    .about-mark{ max-width:200px; }
+  }
+
+  /* ============================================================
+     CONTACT
+     ============================================================ */
+  .contact{
+    background:var(--ink);
+    color:var(--paper);
+  }
+  .contact .eyebrow{ color:var(--paper); opacity:.6; }
+  .contact .eyebrow::before{ background:var(--lime); }
+  .contact h2{
+    font-family:var(--display);
+    font-size:clamp(36px, 6vw, 76px);
+    text-transform:uppercase;
+    line-height:1;
+    max-width:16ch;
+    margin:24px 0 40px;
+  }
+  .contact-row{
+    display:flex; justify-content:space-between; align-items:center;
+    flex-wrap:wrap; gap:24px;
+    padding-top:32px;
+    border-top:1px solid rgba(238,237,231,.15);
+  }
+  .mail-link{
+    font-family:var(--mono);
+    font-size:clamp(16px,2.4vw,22px);
+    border-bottom:1px solid var(--lime);
+    padding-bottom:4px;
+    color:var(--lime);
+  }
+  .mail-link:hover{ opacity:.8; }
+  .social-list{ display:flex; gap:22px; }
+  .social-list a{
+    font-family:var(--mono); font-size:12px;
+    text-transform:uppercase; letter-spacing:.05em;
+    opacity:.75;
+  }
+  .social-list a:hover{ opacity:1; }
+
+  footer{
+    padding:24px var(--gutter) 40px;
+    max-width:var(--max); margin:0 auto;
+    display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px;
+    font-family:var(--mono); font-size:11px;
+    color:var(--mono-caption);
+  }
+
+  /* reveal-on-scroll utility */
+  .reveal{
+    opacity:0; transform:translateY(20px);
+    transition:opacity .6s ease, transform .6s ease;
+  }
+  .reveal.visible{ opacity:1; transform:translateY(0); }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ transition:none !important; scroll-behavior:auto !important; }
+    .reveal, .work-card{ opacity:1 !important; transform:none !important; }
+  }
+
+  :focus-visible{
+    outline:2px solid var(--cobalt);
+    outline-offset:3px;
+  }
+</style>
+</head>
+<body>
+
+  <!-- fixed registration marks -->
+  <div class="reg-mark reg-tl"><span></span></div>
+  <div class="reg-mark reg-tr"><span></span></div>
+  <div class="reg-mark reg-bl"><span></span></div>
+  <div class="reg-mark reg-br"><span></span></div>
+
+  <div class="toast" id="toast">HEX copied</div>
+
+  <header class="site">
+    <nav>
+      <div class="logo">JR/</div>
+      <ul class="nav-links">
+        <li><a href="#work">Work</a></li>
+        <li><a href="#process">Process</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="status-pill"><span class="dot"></span> Booking Q4 2026</div>
+    </nav>
+  </header>
+
+  <!-- ============================================================
+       HERO
+       ============================================================ -->
+  <section class="hero" style="padding-top:64px;">
+    <div class="hero-top eyebrow">GRAPHIC DESIGN — BRAND &amp; IDENTITY</div>
+    <h1>Jordan Reyes</h1>
+
+    <div class="ruler" id="ruler"></div>
+
+    <div class="hero-sub">
+      <p class="hero-tagline">Building brand systems that hold up from a business card to a billboard.</p>
+      <div class="spec-block">
+        <span><b>ROLE</b> — Brand &amp; Identity Designer</span>
+        <span><b>BASED</b> — Lahore, Pakistan</span>
+        <span><b>STATUS</b> — Booking Q4 2026</span>
+      </div>
+    </div>
+
+    <div class="swatch-strip">
+      <div class="swatch" style="background:var(--paper-raised);" data-hex="#F7F6F1">
+        <div class="swatch-label" style="color:var(--ink);">PAPER<span class="swatch-copy-hint">#F7F6F1 · click to copy</span></div>
+      </div>
+      <div class="swatch" style="background:var(--ink);" data-hex="#15171C">
+        <div class="swatch-label" style="color:var(--paper);">INK<span class="swatch-copy-hint">#15171C · click to copy</span></div>
+      </div>
+      <div class="swatch" style="background:var(--cobalt);" data-hex="#2A3AF0">
+        <div class="swatch-label" style="color:var(--paper);">COBALT<span class="swatch-copy-hint">#2A3AF0 · click to copy</span></div>
+      </div>
+      <div class="swatch" style="background:var(--lime);" data-hex="#CFFF3D">
+        <div class="swatch-label" style="color:var(--ink);">LIME<span class="swatch-copy-hint">#CFFF3D · click to copy</span></div>
+      </div>
+      <div class="swatch" style="background:var(--signal);" data-hex="#FF3B22">
+        <div class="swatch-label" style="color:var(--paper);">SIGNAL<span class="swatch-copy-hint">#FF3B22 · click to copy</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       WORK
+       ============================================================ -->
+  <section id="work">
+    <div class="section-head">
+      <h2>Selected Work</h2>
+      <p class="eyebrow" style="margin:0;">04 CASE STUDIES</p>
+    </div>
+
+    <div class="work-grid">
+
+      <div class="work-card reveal">
+        <div class="meta-row"><span>Fig. 01 — Beverage</span><span>2026</span></div>
+        <div>
+          <h3>Basalt Coffee Co.</h3>
+          <p>Full identity redesign for a regional roaster — wordmark, packaging system, and a modular grid for seasonal releases.</p>
+        </div>
+        <a href="#" class="view-link">View case study →</a>
+      </div>
+
+      <div class="work-card reveal">
+        <div class="meta-row"><span>Fig. 02 — Fintech</span><span>2025</span></div>
+        <div>
+          <h3>Northline Pay</h3>
+          <p>Visual identity and design system for a cross-border payments app, built to scale across 6 markets and 4 languages.</p>
+        </div>
+        <a href="#" class="view-link">View case study →</a>
+      </div>
+
+      <div class="work-card reveal">
+        <div class="meta-row"><span>Fig. 03 — Culture</span><span>2025</span></div>
+        <div>
+          <h3>Fieldnotes Fest</h3>
+          <p>Identity and environmental graphics for an annual independent film festival — signage, badges, and a shifting poster series.</p>
+        </div>
+        <a href="#" class="view-link">View case study →</a>
+      </div>
+
+      <div class="work-card reveal">
+        <div class="meta-row"><span>Fig. 04 — Retail</span><span>2024</span></div>
+        <div>
+          <h3>Marrow Studio</h3>
+          <p>Rebrand for a ceramics studio moving from market stalls to a flagship space — mark, tags, and packaging.</p>
+        </div>
+        <a href="#" class="view-link">View case study →</a>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ============================================================
+       PROCESS
+       ============================================================ -->
+  <section id="process">
+    <div class="section-head">
+      <h2>How It Comes Together</h2>
+      <p>Every project moves through the same four stages — the depth changes, the order doesn't.</p>
+    </div>
+
+    <div class="process-list">
+      <div class="process-item reveal">
+        <div class="process-num">01</div>
+        <h3>Discover</h3>
+        <p>Stakeholder interviews, competitive landscape, and a working brief that names the one thing the brand has to be right about.</p>
+      </div>
+      <div class="process-item reveal">
+        <div class="process-num">02</div>
+        <h3>Define</h3>
+        <p>Positioning, voice, and a strategic territory — the point of view everything downstream gets tested against.</p>
+      </div>
+      <div class="process-item reveal">
+        <div class="process-num">03</div>
+        <h3>Design</h3>
+        <p>Mark, type, color, and system — explored wide, then narrowed into a kit that a small team can actually run with.</p>
+      </div>
+      <div class="process-item reveal">
+        <div class="process-num">04</div>
+        <h3>Deliver</h3>
+        <p>Documented guidelines, source files, and a handoff session so the system keeps working after I'm off the project.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       ABOUT
+       ============================================================ -->
+  <section id="about">
+    <div class="section-head">
+      <h2>About</h2>
+    </div>
+    <div class="about-grid">
+      <div class="about-mark">JR</div>
+      <div class="about-text">
+        <p><b>I'm Jordan</b> — a brand and identity designer working with founders and small teams who need their visual identity to do real work, not just look good on a moodboard.</p>
+        <p>Ten years in, split between an agency floor and freelance practice, with a habit of getting overly specific about kerning. I care about systems that survive contact with a real team — a marketing intern, a print shop, a sign vendor — not just the folder they were designed in.</p>
+        <p>Based in Lahore, working with clients everywhere.</p>
+        <div class="tool-tags">
+          <span>Illustrator</span>
+          <span>Figma</span>
+          <span>InDesign</span>
+          <span>Photoshop</span>
+          <span>After Effects</span>
+          <span>Type Design</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============================================================
+       CONTACT
+       ============================================================ -->
+  <section class="contact" id="contact">
+    <div class="eyebrow">GET IN TOUCH</div>
+    <h2>Let's build something that lasts.</h2>
+    <div class="contact-row">
+      <a href="mailto:hello@jordanreyes.design" class="mail-link">hello@jordanreyes.design</a>
+      <div class="social-list">
+        <a href="#">Instagram</a>
+        <a href="#">Behance</a>
+        <a href="#">LinkedIn</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>© <span id="year"></span> Jordan Reyes. All rights reserved.</span>
+    <span>Made with a 12-column grid.</span>
+  </footer>
+
+  <script>
+    // year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ruler ticks
+    (function(){
+      const ruler = document.getElementById('ruler');
+      const count = 40;
+      for(let i=0;i<=count;i++){
+        const t = document.createElement('div');
+        const pct = (i/count)*100;
+        t.className = 'tick' + (i % 5 === 0 ? ' major' : '');
+        t.style.left = pct + '%';
+        ruler.appendChild(t);
+        if(i % 10 === 0){
+          const l = document.createElement('div');
+          l.className = 'tick-label';
+          l.style.left = pct + '%';
+          l.textContent = i;
+          ruler.appendChild(l);
+        }
+      }
+    })();
+
+    // swatch copy
+    document.querySelectorAll('.swatch').forEach(function(sw){
+      sw.addEventListener('click', function(){
+        const hex = sw.getAttribute('data-hex');
+        const finish = function(){
+          const toast = document.getElementById('toast');
+          toast.textContent = hex + ' copied';
+          toast.classList.add('show');
+          setTimeout(function(){ toast.classList.remove('show'); }, 1400);
+        };
+        if(navigator.clipboard && navigator.clipboard.writeText){
+          navigator.clipboard.writeText(hex).then(finish).catch(finish);
+        } else {
+          finish();
+        }
+      });
+    });
+
+    // scroll reveal
+    const revealEls = document.querySelectorAll('.reveal, .work-card');
+    if('IntersectionObserver' in window){
+      const io = new IntersectionObserver(function(entries){
+        entries.forEach(function(entry){
+          if(entry.isIntersecting){
+            entry.target.classList.add('visible');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.15 });
+      revealEls.forEach(function(el){ io.observe(el); });
+    } else {
+      revealEls.forEach(function(el){ el.classList.add('visible'); });
+    }
+  </script>
+
+</body>
+</html>
